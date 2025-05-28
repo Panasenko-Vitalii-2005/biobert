@@ -31,7 +31,7 @@
 - [ ] 🐳 Write `Dockerfile` to build and run the project
 - [ ] 🔐 Add function `verify(token)` for JWT validation
 - [ ] 📚 Document REST API for Swagger
-- [ ] ⚙️ Create Github action
+- [x] ⚙️ Create Github action
 
 ## 🚀 Launch
  ```bash 
