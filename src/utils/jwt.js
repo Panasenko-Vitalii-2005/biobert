@@ -9,4 +9,16 @@ function generateToken(user) {
   });
 }
 
-module.exports = { generateToken };
+function verify(token) {
+  try {
+    return jwt.verify(token, process.env.JWT_SECRET);
+  } catch (err) {
+    throw new Error('Invalid or expired token');
+  }
+}
+
+module.exports = {
+  generateToken,
+  verify,
+};
+

@@ -4,6 +4,7 @@
 const http = require('http');
 const express = require('express');
 const passport = require('passport');
+const protectedRoutes = require('./routes/modelRoutes');
 
 require('dotenv').config();
 require('./auth/googleStrategy');
@@ -28,6 +29,7 @@ app.use(passport.initialize());
 app.use('/auth', authRoutes);
 app.use('/model', modelRoutes);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use('/protected', protectedRoutes);
 
 io.on('connection', (socket) => {
   console.log('Client connected: ', socket.id);

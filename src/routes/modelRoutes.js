@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { handleQuestionHttp } = require('../controllers/modelController');
+const verifyJWT = require('../utils/verifyJWT');
 
 /**
  * @swagger
@@ -36,5 +37,9 @@ const { handleQuestionHttp } = require('../controllers/modelController');
  *                   type: string
  */
 router.post('/question', handleQuestionHttp);
+
+router.get('/info', verifyJWT, (req, res) => {
+  res.json({ message: 'Access granted', user: req.user });
+});
 
 module.exports = router;
