@@ -27,7 +27,7 @@
 
 - [ ] ✨ **Middleware** for Socket.IO (verifyJWT)
 - [ ] 🧱 **Middleware** for REST API (verifyJWT)
-- [ ] 🧠 Implement `callModelAPI()` in `modelService.js` (call model via HTTP)
+- [x] 🧠 Implement `callModelAPI()` in `modelService.js` (call model via HTTP)
 - [ ] 🐳 Write `Dockerfile` to build and run the project
 - [x] 🔐 Add function `verify(token)` for JWT validation
 - [ ] 📚 Document REST API for Swagger
