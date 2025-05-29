@@ -32,8 +32,11 @@ async function handleQuestionHttp(req, res) {
  * @param {function} callback - The callback function provided by Socket.IO to send a response back to the client.
  */
 async function handleQuestionSocket(data, callback) {
+  if(typeof callback !== 'function') return;
+  
   try {
     const result = await callModelAPI(data);
+    console.log(result)
     callback({ success: true, result });
   } catch (error) {
     callback({ success: false, message: error.message });
