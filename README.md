@@ -26,7 +26,7 @@
 ## 📌 TODO
 
 - [ ] ✨ **Middleware** for Socket.IO (verifyJWT)
-- [ ] 🧱 **Middleware** for REST API (verifyJWT)
+- [x] 🧱 **Middleware** for REST API (verifyJWT)
 - [x] 🧠 Implement `callModelAPI()` in `modelService.js` (call model via HTTP)
 - [ ] 🐳 Write `Dockerfile` to build and run the project
 - [x] 🔐 Add function `verify(token)` for JWT validation
