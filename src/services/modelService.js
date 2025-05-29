@@ -1,9 +1,4 @@
-/**
- * Service wich will call BioBERT model by REST API
- * And returns response from AI.
- */
-
-const axios = require('axios');
+const axios = require('axios')
 
 /**
  * Call our model through REST API and return answer
@@ -11,8 +6,24 @@ const axios = require('axios');
  * @param {object} data - The data payload to request BioBERT model
  */
 async function callModelAPI(data) {
-  //TODO 
-  throw new Error('callModelAPI NOT IMPLEMENTED');
+	try {
+		const response = await axios.post(
+			'http://127.0.0.1:5000/process',
+			{
+				text: data.text,
+			},
+			{
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			}
+		)
+
+		return response.data
+	} catch (error) {
+		console.error('Error calling model BioBERT:', error.message)
+		throw new Error('Error communicating with Python server')
+	}
 }
 
-module.exports = { callModelAPI };
+module.exports = { callModelAPI }
