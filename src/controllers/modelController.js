@@ -16,7 +16,7 @@ const { callModelAPI } = require('../services/modelService');
 async function handleQuestionHttp(req, res) {
   try {
     const data = req.body;
-    const result = await callModelAPI(data);
+    const result = await callModelAPI(data?.text);
     res.json({ success: true, result });
   } catch (error) {
     console.error('Error in handlePredictionHttp:', error);
