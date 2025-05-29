@@ -4,7 +4,7 @@ import torch
 
 app = Flask(__name__)
 
-model_path = "" //TODO: Specify the path to your BioBERT model
+model_path = "" #TODO: Specify the path to your BioBERT model
 tokenizer = AutoTokenizer.from_pretrained(model_path)
 model = BertForSequenceClassification.from_pretrained(model_path)
 
