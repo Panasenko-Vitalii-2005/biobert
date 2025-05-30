@@ -3,7 +3,8 @@ name: Build & Push All Models
 on:
   push:
     branches: [main]
-    - 'model/**/**'
+    paths:
+      - 'model/**'
 
 jobs:
   build-and-push-models:
@@ -11,14 +12,24 @@ jobs:
     strategy:
       matrix:
         model:
-          - bioBERT
-          - bioGPT
-
-    if: contains(github.event.head_commit.message, matrix.model) || contains(github.event.compare, '/model/' + matrix.model)
+          - biobert
+          - biogpt
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
+
+      - name: Show current directory
+        run: pwd
+
+      - name: List model folder
+        run: ls -la ./
+
+      - name: List model directory
+        run: ls -la ./model
+
+      - name: List biogpt directory
+        run: ls -la ./model/biogpt
 
       - name: Set up Docker
         uses: docker/setup-buildx-action@v3
