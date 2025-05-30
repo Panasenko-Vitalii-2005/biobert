@@ -6,6 +6,9 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
+# MODEL_NAME = "microsoft/BioGPT-Large"
+MODEL_NAME = "microsoft/biogpt"
+
 def remove_tags(text: str):
     text = text.replace(" FREETEXT", "")
     text = text.replace(" <","")
@@ -14,11 +17,11 @@ def remove_tags(text: str):
     return text
 
 def run_biogpt_inference(prompt: str, min_length:int = 100, max_length:int = 1024, num_beams:int=5,num_return_sequences:int = 1):
-    tokenizer = BioGptTokenizer.from_pretrained("microsoft/BioGPT-Large")
+    tokenizer = BioGptTokenizer.from_pretrained(MODEL_NAME)
 
     with torch.no_grad():
         device = "cpu"
-        model = BioGptForCausalLM.from_pretrained("microsoft/BioGPT-Large")  
+        model = BioGptForCausalLM.from_pretrained(MODEL_NAME)  
         model.to(device)
 
         input_ids = tokenizer.encode(prompt, return_tensors="pt").to(device)
