@@ -1,5 +1,5 @@
 const axios = require('axios')
-
+const modelUrl = process.env.MODEL_HOST;
 /**
  * Call our model through REST API and return answer
  * and sends a response back via return.
@@ -8,7 +8,7 @@ const axios = require('axios')
 async function callModelAPI(data) {
 	try {
 		const response = await axios.post(
-			'http://127.0.0.1:5000/process',
+			`${modelUrl}/process`,
 			{
 				text: data.text,
 			},
