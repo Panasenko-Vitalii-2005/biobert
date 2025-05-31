@@ -31,7 +31,7 @@
 - [x] 🐳 Write `Dockerfile` to build and run the project
 - [x] 🔐 Add function `verify(token)` for JWT validation
 - [x] 📚 Document REST API for Swagger
-- [ ] ⚙️ Create Github action
+- [x] ⚙️ Create Github action
 
 ## 🚀 Launch
  ```bash 
@@ -39,5 +39,14 @@
  cd BiOBERT-LLM-Backend 
  cp .env.scheme .env # 🔑 Add CLIENT_ID and CLIENT_SECRET from Google API Console befor launch 
  npm install npm run dev 
+ ```
+
+ ## 🐳 Launch (Docker)
+ ```bash 
+ git clone https://github.com/OzzeY72/BiOBERT-LLM-Backend.git 
+ cd BiOBERT-LLM-Backend 
+ cp .env.scheme .env # 🔑 Add CLIENT_ID and CLIENT_SECRET from Google API Console 
+ # and DOCKER_MODEL befor launch
+ docker-compose up
  ```
 
