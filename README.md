@@ -12,17 +12,24 @@
 - Swagger (Document API)
 - Docker
 
-## 📁 Project structure
-- server.js # Entry point
-- model/ # Folder where models are stored
-- src/
-- ├── auth/ # Google SSO и JWT
-- ├── routes/ # REST API routs
-- ├── socket/ # Socket.IO handlers
-- ├── services/ # Logic, model calls
-- ├── middleware/ # Middleware
-- ├── utils/ # JWT utils etc.
-- └── app.js #Configuring the Express application
+## 📦 Project Structure
+
+```bash
+.
+├── model/                 # Individual models (each with its own Dockerfile)
+├── src/                   # Backend API logic (WebSocket + REST)
+    ├── auth/              # Google SSO и JWT
+    ├── routes/            # REST API routs
+    ├── socket/            # Socket.IO handlers
+    ├── services/          # Logic, model calls
+    ├── middleware/        # Middleware
+    ├── utils/             # JWT utils etc.
+    └── app.js             #Configuring the Express application
+├── docker-compose.yml     # Main orchestration file
+├── server.js              # Entry point
+├── .env                   # Environment configuration
+├── docs/                  # Documentation
+```
 
 ## 📌 TODO
 
@@ -34,7 +41,9 @@
 - [x] 📚 Document REST API for Swagger
 - [x] ⚙️ Create Github action
 
-## 🚀 Launch
+## 📄 Documentation Overview
 
-[🚀 Launch Guide](./docs/launch.md)
+- [🚀 Launch Guide](./docs/launch.md)
+- [🧩 Adding New Models](./docs/adding-models.md)
+- [📡 API Usage (REST & WebSocket)](./docs/api-usage.md)
 
