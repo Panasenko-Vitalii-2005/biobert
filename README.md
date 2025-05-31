@@ -14,6 +14,7 @@
 
 ## 📁 Project structure
 - server.js # Entry point
+- model/ # Folder where models are stored
 - src/
 - ├── auth/ # Google SSO и JWT
 - ├── routes/ # REST API routs
@@ -34,19 +35,6 @@
 - [x] ⚙️ Create Github action
 
 ## 🚀 Launch
- ```bash 
- git clone https://github.com/OzzeY72/BiOBERT-LLM-Backend.git 
- cd BiOBERT-LLM-Backend 
- cp .env.scheme .env # 🔑 Add CLIENT_ID and CLIENT_SECRET from Google API Console before launch 
- npm install npm run dev 
- ```
 
- ## 🐳 Launch (Docker)
- ```bash 
- git clone https://github.com/OzzeY72/BiOBERT-LLM-Backend.git 
- cd BiOBERT-LLM-Backend 
- cp .env.scheme .env # 🔑 Add CLIENT_ID and CLIENT_SECRET from Google API Console 
- # and DOCKER_MODEL before launch
- docker-compose up
- ```
+[🚀 Launch Guide](./docs/launch.md)
 

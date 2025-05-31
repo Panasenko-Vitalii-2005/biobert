@@ -11,14 +11,14 @@ services:
       - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
       - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
       - GOOGLE_CALLBACK_URL=${GOOGLE_CALLBACK_URL}
-      - DOCKER_MODEL=${DOCKER_MODEL}
+      - DOCKER_MODEL=ozzey72/biobert-llm-${DOCKER_MODEL}:latest
     depends_on:
       - model
     networks:
       - app-network
 
   model:
-    image: ${DOCKER_MODEL}
+    image: ozzey72/biobert-llm-${DOCKER_MODEL}:latest
     ports:
       - "5000:5000"
     networks:
