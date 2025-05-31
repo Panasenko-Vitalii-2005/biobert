@@ -6,8 +6,8 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
-# MODEL_NAME = "microsoft/BioGPT-Large"
-MODEL_NAME = "microsoft/biogpt"
+MODEL_NAME = "microsoft/BioGPT-Large"
+#MODEL_NAME = "microsoft/biogpt"
 
 def remove_tags(text: str):
     text = text.replace(" FREETEXT", "")

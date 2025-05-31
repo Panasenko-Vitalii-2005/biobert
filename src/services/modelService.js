@@ -8,7 +8,7 @@ const modelUrl = process.env.MODEL_HOST;
 async function callModelAPI(data) {
 	try {
 		const response = await axios.post(
-			`${modelUrl}/process`,
+			`http://${modelUrl}/process`,
 			{
 				text: data.text,
 			},
