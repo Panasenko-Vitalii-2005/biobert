@@ -1,6 +1,6 @@
 from transformers import BertForSequenceClassification, AutoTokenizer
 import torch
-from flask import jsonify
+import json
 
 MODEL_PATH = "dmis-lab/biobert-base-cased-v1.1"
 
@@ -20,11 +20,13 @@ class BioModel():
         categories = ["гастроэнтерология", "отоларингология", "хирургия"]
         specialists = ["гастроэнтеролог", "ЛОР", "хирург"]
 
-        # Возвращаем JSON с полем `response`, как ожидает Node.js
-        return jsonify({
+        result = {
             "response": f"Рекомендуется консультация {specialists[predicted_class]}.",
             "category": categories[predicted_class],
             "specialist": specialists[predicted_class]
-        })
+        }
+
+        # Возвращаем JSON с полем `response`, как ожидает Node.js
+        return json.dumps(result)
 
     

@@ -1,6 +1,6 @@
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 import torch
-from flask import jsonify
+import json
 
 MODEL_PATH = "OzzeY72/biobert-medical-specialities"
 
@@ -27,7 +27,10 @@ class BioModel():
             predicted_class_id = int(torch.argmax(logits, dim=1).item())
 
         predicted_label = self.id2label[predicted_class_id]
-        return jsonify({
+
+        result = {
             "direction": predicted_label,
             "specialist": predicted_label
-        })
+        }
+
+        return json.dumps(result)
