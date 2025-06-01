@@ -50,6 +50,8 @@ The following model directories are currently available under the model/ folder:
 
 biobert – BioBERT transformer fine-tuned to classification biomedical text
 
+biobert-classificator - BioBERT transformer fine-tuned to classification biomedical text to 35 categories
+
 biogpt – BioGPT language model for medical text generation
 
 To select a model, set DOCKER_MODEL in your .env like:
