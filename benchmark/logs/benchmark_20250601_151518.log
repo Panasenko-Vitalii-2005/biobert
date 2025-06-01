@@ -1,0 +1,13 @@
+2025-06-01 15:15:19,449 - INFO - Processor: 12th Gen Intel(R) Core(TM) i3-12100F
+2025-06-01 15:15:19,449 - INFO - CPU Cores: 4
+2025-06-01 15:15:19,450 - INFO - Logical CPUs: 8
+2025-06-01 15:15:19,450 - INFO - RAM (GB): 15.84
+2025-06-01 15:15:19,450 - INFO - Motherboard: Gigabyte Technology Co., Ltd. H610M S2H DDR4
+2025-06-01 15:15:19,450 - INFO - GPU: NVIDIA GeForce GTX 1660 SUPER
+2025-06-01 15:15:19,450 - INFO - GPU Memory (GB): 6.0
+2025-06-01 15:15:23,985 - INFO - Model: dmis-lab/biobert-base-cased-v1.1
+2025-06-01 15:15:23,985 - INFO - Device: cpu
+2025-06-01 15:15:23,985 - INFO - Average Inference Time: 0.0288 seconds
+2025-06-01 15:15:26,013 - INFO - Model: dmis-lab/biobert-base-cased-v1.1
+2025-06-01 15:15:26,014 - INFO - Device: cuda
+2025-06-01 15:15:26,014 - INFO - Average Inference Time: 0.0064 seconds
