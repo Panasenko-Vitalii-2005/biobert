@@ -89,5 +89,6 @@ Motherboard: ASUS PRIME Z390-A
 Below is a sample table of results:
 
 | Device (Cores/Threads) | biobert | biobert-classificator | biogpt |
-|--------|---------|--------|--------|
+|------------------|--------|--------|--------|
 | i9-13900H (14/20)| 0.1007 | 0.0350 | 9.0559 |
+| i3-12100F (4/8)  | 0.1100 | 0.0318 | 9.3947 |

@@ -34,7 +34,8 @@ Ensure that the environment variable DOCKER_MODEL is set before running if requi
 git clone https://github.com/OzzeY72/BiOBERT-LLM-Backend.git 
 cd BiOBERT-LLM-Backend 
 cp .env.scheme .env # 🔑 Add CLIENT_ID and CLIENT_SECRET from Google API Console before launch 
-npm install npm run dev 
+npm install
+npm run dev
 ```
 This will launch backend on port 3000
 
