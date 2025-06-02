@@ -1,10 +1,12 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Post, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
 import { ModelRequestDto } from './dto/model-request.dto';
 import { ModelService } from './model.service';
 
 @ApiTags('Model')
 @ApiBearerAuth()
+@UseGuards(JwtAuthGuard)
 @Controller('model')
 export class ModelController {
   constructor(private readonly modelService: ModelService) {}
