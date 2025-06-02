@@ -5,7 +5,7 @@ import { AxiosError, AxiosHeaders, AxiosResponse } from 'axios';
 import { of, throwError } from 'rxjs';
 import { ModelService } from './model.service';
 
-process.env.MODEL_HOST = 'localhost:5000';
+process.env.MODEL_HOST = '127.0.0.1:5000';
 
 describe('ModelService', () => {
   let service: ModelService;

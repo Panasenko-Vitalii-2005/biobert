@@ -27,5 +27,8 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Set environment variables
+        run: echo "MODEL_HOST=localhost:5000" >> $GITHUB_ENV
+
       - name: Run tests
         run: npm run test
