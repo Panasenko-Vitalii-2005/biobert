@@ -1,6 +1,5 @@
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 import torch
-from flask import jsonify
 
 MODEL_PATH = "OzzeY72/biobert-medical-specialities"
 
@@ -10,7 +9,6 @@ class BioModel():
         self.tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)   
         self.id2label = self.model.config.id2label
 
-    #Your custom model logic with return in json and query argument
     def process(self, query):
         inputs = self.tokenizer(
             query,
@@ -20,14 +18,14 @@ class BioModel():
             max_length=128
         )
 
-        #Infence
         with torch.no_grad():
             outputs = self.model(**inputs)
             logits = outputs.logits
             predicted_class_id = int(torch.argmax(logits, dim=1).item())
 
         predicted_label = self.id2label[predicted_class_id]
-        return jsonify({
+        
+        return {
             "direction": predicted_label,
             "specialist": predicted_label
-        })
+        }
