@@ -15,6 +15,7 @@ jobs:
           - base-cpu
           - biobert
           - biogpt
+          - biobert-classificator
 
     steps:
       - name: Checkout code
