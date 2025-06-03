@@ -2,7 +2,7 @@ from transformers import BertForSequenceClassification, AutoTokenizer
 import torch
 import json
 
-MODEL_PATH = "dmis-lab/biobert-base-cased-v1.1"
+MODEL_PATH = "Vitalii2005/fine-tuned-biobert"
 
 class BioModel():
     def __init__(self):
