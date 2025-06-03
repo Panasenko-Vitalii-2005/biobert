@@ -4,13 +4,13 @@
 
  ## 🚀 Technology Stack 
 
-- Node.js
-- Express.js
-- Socket.IO
+- Nest.js
+- WebSocket
 - Passport.js + Google OAuth 2.0
 - JWT
 - Swagger (Document API)
 - Docker
+- Flast (For LM)
 
 ## 📦 Project Structure
 
