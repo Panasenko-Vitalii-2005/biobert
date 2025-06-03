@@ -58,7 +58,7 @@ describe('ModelService', () => {
       direction: "Direction" 
     });
     expect(httpService.post).toHaveBeenCalledWith(
-      `http://${process.env.MODEL_HOST}/model/process`,
+      `http://${process.env.MODEL_HOST}/process`,
       { text: 'I felt a sharp pain in the lower abdomen on the right side.' }
     );
   });
