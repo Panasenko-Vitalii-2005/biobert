@@ -30,7 +30,7 @@
 ├── Dockerfile             # Dockerfile for building the NestJS app
 ├── .env                   # Environment variables
 ├── docs/                  # Project documentation
-
+```
 
 ## 📌 TODO
 
