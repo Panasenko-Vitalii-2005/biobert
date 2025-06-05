@@ -1,14 +1,10 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-
 import { TypeOrmModule } from '@nestjs/typeorm';
-import Redis from 'ioredis';
-
-// npm install @nestjs/typeorm typeorm pg
-// npm install ioredis
 
 import { AuthModule } from './auth/auth.module';
 import { ModelModule } from './model/model.module';
+import { RedisModule } from './redis/redis.module'; // ⬅️ імпорт власного RedisModule
 
 @Module({
   imports: [
@@ -26,17 +22,15 @@ import { ModelModule } from './model/model.module';
         password: configService.get('POSTGRES_PASSWORD'),
         database: configService.get('POSTGRES_DB'),
         autoLoadEntities: true,
-        synchronize: true, // ❗ отключи в production
+        synchronize: true, // ❗ не використовуй у проді
       }),
     }),
 
     // Redis
     RedisModule.forRootAsync({
       useFactory: (configService: ConfigService) => ({
-        config: {
-          host: configService.get('REDIS_HOST'),
-          port: configService.get<number>('REDIS_PORT'),
-        },
+        host: configService.get('REDIS_HOST'),
+        port: configService.get<number>('REDIS_PORT'),
       }),
       inject: [ConfigService],
     }),
@@ -44,7 +38,5 @@ import { ModelModule } from './model/model.module';
     ModelModule,
     AuthModule,
   ],
-  controllers: [],
-  providers: [],
 })
 export class AppModule {}
