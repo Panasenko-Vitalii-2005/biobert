@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { AuthModule } from './auth/auth.module';
 import { ModelModule } from './model/model.module';
+import { Question } from './question/entities/question';
 import { RedisModule } from './redis/redis.module'; // ⬅️ імпорт власного RedisModule
 
 @Module({
@@ -16,13 +17,14 @@ import { RedisModule } from './redis/redis.module'; // ⬅️ імпорт вл�
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',
+        entities: [Question],
         host: configService.get('POSTGRES_HOST'),
         port: configService.get<number>('POSTGRES_PORT'),
         username: configService.get('POSTGRES_USER'),
         password: configService.get('POSTGRES_PASSWORD'),
         database: configService.get('POSTGRES_DB'),
         autoLoadEntities: true,
-        synchronize: true, // ❗ не використовуй у проді
+        synchronize: configService.get('NODE_ENV') == 'debug', // ❗ не використовуй у проді
       }),
     }),
 

@@ -35,12 +35,38 @@ export class RedisService {
   }
 
   /**
-   * Deletes an object from the cache by key.
+   * Updates the cache and database.
    *
-   * @param key Cache key to delete
-   * @returns Promise to terminate after deletion
+   * @template T Return type
+   * @param key Key inside cache
+   * @param value New value to cache
+   * @param ttlSeconds Cache lifetime in seconds
+   * @param updateFn Optional function to update the database
+   * @returns Promise with the updated value
    */
-  async clear(key: string) {
+  async update<T>(
+    key: string,
+    value: T,
+    ttlSeconds: number,
+    updateFn?: () => Promise<void>
+  ): Promise<T> {
+    if (updateFn) {
+      await updateFn();
+    }
+
+    await this.redis.set(key, JSON.stringify(value), 'EX', ttlSeconds);
+    return value;
+  }
+
+  /**
+   * Removes value from both cache and database using provided delete function.
+   *
+   * @param key Key inside cache
+   * @param deleteFn Function that deletes from database
+   * @returns Promise<void>
+   */
+  async remove(key: string, deleteFn: () => Promise<void>): Promise<void> {
+    await deleteFn();
     await this.redis.del(key);
   }
 }
