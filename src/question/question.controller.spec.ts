@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { RedisService } from '../redis/redis.service';
 import { CreateQuestionDto } from './dto/create-question.dto';
 import { UpdateQuestionDto } from './dto/update-question.dto';
 import { QuestionStatus } from './entities/question.entity';
@@ -16,6 +17,7 @@ describe('QuestionController', () => {
     update: jest.fn(),
     delete: jest.fn(),
   };
+  
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
@@ -25,6 +27,17 @@ describe('QuestionController', () => {
           provide: QuestionService,
           useValue: mockQuestionService,
         },
+        {
+          provide: RedisService,
+          useValue: {
+            getOrSet: jest.fn(),
+            update: jest.fn(),
+            remove: jest.fn(),
+            set: jest.fn(),
+            get: jest.fn(),
+            del: jest.fn(),
+          },
+        }
       ],
     }).compile();
 
