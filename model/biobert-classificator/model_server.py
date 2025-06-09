@@ -14,5 +14,5 @@ class ModelServer:
             result = self.model.process(text)
             return result
 
-    def run(self, host="0.0.0.0", port=5000):
+    def run(self, host="0.0.0.0", port=5001):
         self.app.run(host=host, port=port)

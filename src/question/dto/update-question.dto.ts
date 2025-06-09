@@ -4,8 +4,8 @@ import { CreateQuestionDto } from './create-question.dto';
 
 export class UpdateQuestionDto extends PartialType(CreateQuestionDto) {
     status: QuestionStatus;
-    answer?: string | undefined;
-    category?: string | undefined;
-    direction?: string | undefined;
+    answer?: string | null;
+    category?: string | null;
+    direction?: string | null;
     created_at: Date;
 }

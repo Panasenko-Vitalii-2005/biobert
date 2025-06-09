@@ -15,7 +15,7 @@ import { QuestionService } from './question.service';
     origin: '*',
   },
 })
-export class ModelGateway implements OnGatewayConnection {
+export class QuestionGateway implements OnGatewayConnection {
   @WebSocketServer()
   server: Server;
 
@@ -32,9 +32,10 @@ export class ModelGateway implements OnGatewayConnection {
   ): Promise<WsResponse<any>> {
     try {
 			const user_id = client.data.user.sub;
+			console.log("Recieved question from " + user_id);
 			const question = await this.questionService.create({question: data, user_id});
 
-      return { event: 'question', data: question?.id };
+      return { event: 'question', data: question };
     } catch (err) {
       console.error('Error in handleQuestion:', err);
       client.emit('error', 'Internal server error');
