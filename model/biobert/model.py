@@ -23,7 +23,7 @@ class BioModel():
         result = {
             "response": f"Рекомендуется консультация {specialists[predicted_class]}.",
             "category": categories[predicted_class],
-            "specialist": specialists[predicted_class]
+            "direction": specialists[predicted_class]
         }
 
         # Возвращаем JSON с полем `response`, как ожидает Node.js

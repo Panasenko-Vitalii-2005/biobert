@@ -2,11 +2,12 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
+import { HttpModule } from '@nestjs/axios';
 import { AuthModule } from './auth/auth.module';
-import { ModelModule } from './model/model.module';
 import { Question } from './question/entities/question.entity';
 import { QuestionModule } from './question/question.module';
 import { RedisModule } from './redis/redis.module'; // ⬅️ імпорт власного RedisModule
+import { SocketModule } from './socket/socket.module';
 
 @Module({
   imports: [
@@ -31,8 +32,10 @@ import { RedisModule } from './redis/redis.module'; // ⬅️ імпорт вл�
 
     RedisModule,
     QuestionModule,
-    ModelModule,
     AuthModule,
+    HttpModule,
+    SocketModule,
   ],
+  providers: [],
 })
 export class AppModule {}
