@@ -34,7 +34,7 @@
 
 ## 📌 TODO
 
-- [ ] ✨ **Middleware** for Socket.IO (verifyJWT)
+- [x] ✨ **Middleware** for Socket.IO (verifyJWT)
 - [x] 🧱 **Middleware** for REST API (verifyJWT)
 - [x] 🧠 Implement `callModelAPI()` in `modelService.js` (call model via HTTP)
 - [x] 🐳 Write `Dockerfile` to build and run the project
