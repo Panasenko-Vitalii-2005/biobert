@@ -4,7 +4,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { AuthModule } from './auth/auth.module';
 import { ModelModule } from './model/model.module';
-import { Question } from './question/entities/question';
+import { Question } from './question/entities/question.entity';
+import { QuestionModule } from './question/question.module';
 import { RedisModule } from './redis/redis.module'; // ⬅️ імпорт власного RedisModule
 
 @Module({
@@ -28,15 +29,8 @@ import { RedisModule } from './redis/redis.module'; // ⬅️ імпорт вл�
       }),
     }),
 
-    // Redis
-    RedisModule.forRootAsync({
-      useFactory: (configService: ConfigService) => ({
-        host: configService.get('REDIS_HOST'),
-        port: configService.get<number>('REDIS_PORT'),
-      }),
-      inject: [ConfigService],
-    }),
-
+    RedisModule,
+    QuestionModule,
     ModelModule,
     AuthModule,
   ],

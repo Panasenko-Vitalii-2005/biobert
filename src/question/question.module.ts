@@ -1,0 +1,16 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { RedisModule } from 'src/redis/redis.module';
+import { Question } from './entities/question.entity';
+import { QuestionController } from './question.controller';
+import { QuestionService } from './question.service';
+
+@Module({
+  imports:[
+    TypeOrmModule.forFeature([Question]),
+    RedisModule,
+  ],
+  controllers: [QuestionController],
+  providers: [QuestionService],
+})
+export class QuestionModule {}

@@ -1,10 +1,11 @@
 // cache.service.ts
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { Redis } from 'ioredis';
+import { DeleteResult } from 'typeorm';
 
 @Injectable()
 export class RedisService {
-  constructor(private readonly redis: Redis) {}
+  constructor(@Inject('REDIS_CLIENT') private readonly redis: Redis) {}
 
   /**
    * Gets the value from the cache or, if missing, calls the passed function to load the data.
@@ -48,7 +49,7 @@ export class RedisService {
     key: string,
     value: T,
     ttlSeconds: number,
-    updateFn?: () => Promise<void>
+    updateFn?: () => Promise<T | null>
   ): Promise<T> {
     if (updateFn) {
       await updateFn();
@@ -65,7 +66,7 @@ export class RedisService {
    * @param deleteFn Function that deletes from database
    * @returns Promise<void>
    */
-  async remove(key: string, deleteFn: () => Promise<void>): Promise<void> {
+  async remove(key: string, deleteFn: () => Promise<DeleteResult>): Promise<void> {
     await deleteFn();
     await this.redis.del(key);
   }

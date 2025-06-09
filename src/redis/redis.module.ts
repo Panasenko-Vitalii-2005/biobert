@@ -1,28 +1,23 @@
-import { Module, DynamicModule, Global } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import Redis, { RedisOptions } from 'ioredis';
+import Redis from 'ioredis';
+import { RedisService } from './redis.service';
 
 @Global()
-@Module({})
-export class RedisModule {
-  static forRootAsync(options: {
-    useFactory: (configService: ConfigService) => RedisOptions;
-    inject: any[];
-  }): DynamicModule {
-    return {
-      module: RedisModule,
-      imports: [ConfigModule],
-      providers: [
-        {
-          provide: 'REDIS_CLIENT',
-          useFactory: async (configService: ConfigService) => {
-            const redisOptions = options.useFactory(configService);
-            return new Redis(redisOptions);
-          },
-          inject: options.inject,
-        },
-      ],
-      exports: ['REDIS_CLIENT'],
-    };
-  }
-}
+@Module({
+  imports: [ConfigModule],
+  providers: [
+    {
+      provide: 'REDIS_CLIENT',
+      useFactory: async (configService: ConfigService) => {
+        const host = configService.get<string>('REDIS_HOST');
+        const port = configService.get<number>('REDIS_PORT');
+        return new Redis({ host, port });
+      },
+      inject: [ConfigService],
+    },
+    RedisService,
+  ],
+  exports: ['REDIS_CLIENT', RedisService],
+})
+export class RedisModule {}
