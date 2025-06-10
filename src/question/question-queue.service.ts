@@ -78,11 +78,13 @@ export class QuestionQueueService {
 
     try {
       const clasificator_url = `http://${CLASIFICATOR_HOST}/process`;
+      console.log(clasificator_url);
       clasificator_result = await firstValueFrom(this.httpService.post(clasificator_url, {
         "text": question.question
       }));
 
       const gpt_url = `http://${MODEL_HOST}/process`;
+      console.log(gpt_url);
       gpt_result = await firstValueFrom(this.httpService.post(gpt_url, {
         "text": question.question
       }));

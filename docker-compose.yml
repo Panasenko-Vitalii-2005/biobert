@@ -1,3 +1,5 @@
+version: '3.9'
+
 services:
   backend:
     build:
@@ -6,16 +8,33 @@ services:
       - "3000:3000"
     environment:
       - MODEL_HOST=model:5000
+      - CLASIFICATOR_HOST=clasificator:5000
+      - REDIS_HOST=redis
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
       - PORT=${PORT}
       - JWT_SECRET=${JWT_SECRET}
       - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
       - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
       - GOOGLE_CALLBACK_URL=${GOOGLE_CALLBACK_URL}
       - DOCKER_MODEL=ozzey72/biobert-llm-${DOCKER_MODEL}:latest
+      - NODE_ENV=${NODE_ENV}
     depends_on:
       - model
+      - postgres
+      - redis
+      - clasificator
     networks:
       - app-network
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+    cpuset: "7,8"
 
   model:
     image: ozzey72/biobert-llm-${DOCKER_MODEL}:latest
@@ -23,6 +42,58 @@ services:
       - "5000:5000"
     networks:
       - app-network
+    deploy:
+      resources:
+        limits:
+          cpus: '7.0'
+    cpuset: "0,1,2,3,4,5,6"
+
+  clasificator:
+    image: ozzey72/biobert-llm-${CLASIFICATOR_MODEL}:latest
+    ports:
+      - "5001:5000"
+    networks:
+      - app-network
+    deploy:
+      resources:
+        limits:
+          cpus: '3.0'
+    cpuset: "9,10,11"
+
+  postgres:
+    image: postgres:14
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - app-network
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+    cpuset: "12"
+
+  redis:
+    image: redis:6.2
+    restart: always
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    networks:
+      - app-network
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+    cpuset: "13"
+
+volumes:
+  pgdata:
 
 networks:
   app-network:

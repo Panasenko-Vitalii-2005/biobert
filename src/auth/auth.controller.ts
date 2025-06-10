@@ -1,10 +1,29 @@
 import { Body, Controller, Post } from '@nestjs/common';
+import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import axios from 'axios';
 import { AuthService } from './auth.service';
+import { LoginDto } from './dto/login.dto';
+import { SignUpDto } from './dto/sign-up.dto';
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
+
+  @Post('signup')
+  @ApiOperation({ summary: 'Register a new user' })
+  @ApiBody({ type: SignUpDto })
+  @ApiResponse({ status: 201, description: 'User registered or logged in (password matched)' })
+  async signup(@Body() dto: SignUpDto) {
+    return await this.authService.getOrCreateUserPassword(dto);
+  }
+
+  @Post('login')
+  @ApiOperation({ summary: 'Login existing user' })
+  @ApiBody({ type: LoginDto })
+  @ApiResponse({ status: 200, description: 'Returns access token if successful' })
+  async login(@Body() dto: LoginDto) {
+    return await this.authService.getOrCreateUserPassword(dto);
+  }
 
   @Post('google')
   async googleAuth(@Body('code') code: string) {
@@ -29,10 +48,11 @@ export class AuthController {
     });
 
     const user = userInfo.data;
+    return await this.authService.getOrCreateUserSSO(user);
     //TODO call auth.service function to create new User or find existing in DB and generate token.
-    return this.authService.generateToken({
-      email: user.email,
-      name: user.name,
-    });
+    // return this.authService.generateToken({
+    //   email: user.email,
+    //   name: user.name,
+    // });
   }
 }
