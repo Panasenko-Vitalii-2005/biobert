@@ -9,6 +9,7 @@ import torch
 import wmi
 from flask import jsonify, Flask
 
+torch.set_num_threads(1)
 timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
 log_filename = f"benchmark/logs/benchmark_{timestamp}.log"
 os.makedirs(os.path.dirname(log_filename), exist_ok=True)

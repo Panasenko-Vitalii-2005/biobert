@@ -8,6 +8,9 @@ import { Question } from './question/entities/question.entity';
 import { QuestionModule } from './question/question.module';
 import { RedisModule } from './redis/redis.module'; // ⬅️ імпорт власного RedisModule
 import { SocketModule } from './socket/socket.module';
+import { EmailVerification } from './user/entities/email-verification.entity';
+import { User } from './user/entities/user.entity';
+import { UserModule } from './user/user.module';
 
 @Module({
   imports: [
@@ -19,7 +22,7 @@ import { SocketModule } from './socket/socket.module';
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',
-        entities: [Question],
+        entities: [Question, User, EmailVerification],
         host: configService.get('POSTGRES_HOST'),
         port: configService.get<number>('POSTGRES_PORT'),
         username: configService.get('POSTGRES_USER'),
@@ -35,6 +38,7 @@ import { SocketModule } from './socket/socket.module';
     AuthModule,
     HttpModule,
     SocketModule,
+    UserModule,
   ],
   providers: [],
 })
