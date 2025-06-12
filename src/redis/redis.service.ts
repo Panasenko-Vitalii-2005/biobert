@@ -70,4 +70,18 @@ export class RedisService {
     await deleteFn();
     await this.redis.del(key);
   }
+
+  /**
+   * Pushes data to a queue
+   * @param key Key inside cache
+   * @param data Data to push to key queue
+   * @returns Promise with data from the cache or from the source
+   */
+  async push(
+    key: string,
+    data: any
+  ): Promise<void> {
+    await this.redis.lpush(key, JSON.stringify(data));
+  }
+
 }

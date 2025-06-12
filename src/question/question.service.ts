@@ -1,4 +1,4 @@
-import { Inject, Injectable, forwardRef } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
@@ -6,14 +6,11 @@ import { RedisService } from '../redis/redis.service';
 import { CreateQuestionDto } from './dto/create-question.dto';
 import { UpdateQuestionDto } from './dto/update-question.dto';
 import { Question, QuestionStatus } from './entities/question.entity';
-import { QuestionQueueService } from './question-queue.service';
 
 @Injectable()
 export class QuestionService {
   constructor(
     private redisService: RedisService,
-    @Inject(forwardRef(() => QuestionQueueService))
-    private questionQueue: QuestionQueueService,
     @InjectRepository(Question)
     private questionRepo: Repository<Question>,
   ) {}
@@ -35,9 +32,23 @@ export class QuestionService {
     await this.questionRepo.save(created_question);
     //return await this.findOne(id);
 
-    this.questionQueue.enqueue(question);
+    this.handleQuestion(question);
 
     return question;
+  }
+
+  // Process question
+  private async handleQuestion(question: Question): Promise<void> {
+    console.log(`Processing question from ${question.user_id}: ${question.question}`);
+
+    question.status = QuestionStatus.PROCESSING;
+    await this.update(question.id, question);
+
+    //Add question to queues 
+    await this.redisService.push('gpt_queue', question);
+    await this.redisService.push('bert_queue', question);
+
+    console.log(`Done with question: ${question.id}`);
   }
 
   async findAll(user_id: string) {
