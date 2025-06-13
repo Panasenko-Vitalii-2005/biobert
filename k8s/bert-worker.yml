@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bert-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bert-worker
+  template:
+    metadata:
+      labels:
+        app: bert-worker
+    spec:
+      containers:
+        - name: bert-worker
+          image: ozzey72/biobert-llm-biobert-classificator:latest
+          env:
+            - name: REDIS_HOST
+              value: redis
+            - name: REDIS_PORT
+              value: "6379"
+            - name: BACKEND_URL
+              value: http://backend:3000/questions/answer
+          ports:
+            - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bert-worker
+spec:
+  selector:
+    app: bert-worker
+  ports:
+    - port: 5000

@@ -15,6 +15,11 @@ export class QuestionService {
     private questionRepo: Repository<Question>,
   ) {}
 
+  /**
+   * Creates a new question and starts background processing.
+   * @param createQuestionDto - DTO containing question data
+   * @returns The created question object
+   */
   async create(createQuestionDto: CreateQuestionDto) {
     const id = uuidv4();
 
@@ -26,18 +31,18 @@ export class QuestionService {
       created_at: new Date(),
     };
 
-    // 'Pass to queueService'
-    // Temporary:
     const created_question = this.questionRepo.create(question);
     await this.questionRepo.save(created_question);
-    //return await this.findOne(id);
 
-    this.handleQuestion(question);
+    await this.handleQuestion(question);
 
     return question;
   }
 
-  // Process question
+   /**
+   * Processes the question by updating status and pushing to Redis queues.
+   * @param question - The question to handle
+   */
   private async handleQuestion(question: Question): Promise<void> {
     console.log(`Processing question from ${question.user_id}: ${question.question}`);
 
@@ -51,16 +56,32 @@ export class QuestionService {
     console.log(`Done with question: ${question.id}`);
   }
 
+   /**
+   * Returns all questions for a given user.
+   * @param user_id - ID of the user
+   * @returns Array of questions
+   */
   async findAll(user_id: string) {
     return await this.questionRepo.find({where:{user_id}});
   }
 
+  /**
+   * Returns a single question by ID, using Redis cache.
+   * @param id - ID of the question
+   * @returns The question entity
+   */
   async findOne(id: string) {
     return await this.redisService.getOrSet(id, 3600, () =>
       this.questionRepo.findOne({ where: { id } }),
     );
   }
 
+  /**
+   * Updates a question both in cache and database.
+   * @param id - ID of the question
+   * @param updateQuestionDto - DTO with updated fields
+   * @returns Updated question
+   */
   async update(id: string, updateQuestionDto: UpdateQuestionDto) {
     const question = {
       id,
@@ -74,9 +95,14 @@ export class QuestionService {
     });
   }
 
+  /**
+   * Deletes a question from both database and cache.
+   * @param id - ID of the question
+   * @returns void
+   */
   async delete(id: string) {
     return await this.redisService.remove(id, () => 
-      this.questionRepo.delete({id})
+      this.questionRepo.delete(id)
     );
   }
 }

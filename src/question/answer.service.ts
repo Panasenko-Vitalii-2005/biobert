@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { SocketGateway } from 'src/socket/socket.gateway';
+import { SocketGateway } from '../socket/socket.gateway';
 import { AnswerQuestionDto } from './dto/create-question.dto';
 import { QuestionStatus } from './entities/question.entity';
 import { QuestionService } from './question.service';
@@ -11,6 +11,14 @@ export class AnswerService {
     private readonly appGateway: SocketGateway,
   ) {}
 
+  /**
+   * Handles an answer to a question.
+   * Updates the question with the provided answer data and, if complete, marks it as DONE
+   * and emits the result to the user via WebSocket.
+   *
+   * @param answerDto - Data containing the question ID and updated fields (answer, category, direction)
+   * @returns Promise<void>
+   */
   async answer(answerDto: AnswerQuestionDto) {
     const question = await this.questionService.findOne(answerDto.id);
 
