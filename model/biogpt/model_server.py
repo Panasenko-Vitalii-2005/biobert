@@ -49,7 +49,7 @@ class ModelServer:
     def run(self):
         threading.Thread(target=self.run_flask).start()
 
-        print("Worker started. Waiting for tasks...")
+        print("Worker started. Waiting for tasks... ")
 
         while True:
             try:

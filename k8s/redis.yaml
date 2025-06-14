@@ -5,6 +5,7 @@ metadata:
 spec:
   selector:
     app: redis
+  type: NodePort
   ports:
     - port: 6379
 ---

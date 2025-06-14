@@ -5,6 +5,7 @@ metadata:
 spec:
   selector:
     app: backend
+  type: NodePort
   ports:
     - port: 3000
       targetPort: 3000
@@ -34,6 +35,9 @@ spec:
             - name: REDIS_PORT
               value: "6379"
             - name: POSTGRES_HOST
+              value: postgres
+            - name: NODE_ENV
+              value: debug
           envFrom:
             - secretRef:
                 name: backend-secrets
