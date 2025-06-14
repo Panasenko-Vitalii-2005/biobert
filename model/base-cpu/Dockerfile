@@ -8,3 +8,4 @@ RUN pip install flask
 RUN pip install protobuf
 RUN pip install sacremoses
 RUN pip install redis
+RUN pip install python-dotenv
