@@ -9,6 +9,7 @@ This project is built using **NestJS**, a progressive Node.js framework for buil
   - Service: Implements business logic.
   - Gateway (if applicable): Handles WebSocket communication.
   - Module: Declares and wires the components together.
+  - Models are workers that pulls their tasks from queue and send result to backend.
 
 - **Dependency Injection**: Services and other providers are injected via NestJS’s powerful DI system, ensuring loose coupling and easier testing.
 
@@ -28,12 +29,22 @@ This project is built using **NestJS**, a progressive Node.js framework for buil
   - `JwtAuthGuard`: Guard to secure routes.
   - `AuthController`: Endpoint for Google login (TODO: Password login).
 
-#### `model/`
-- Sends data to and receives predictions from machine learning models via HTTP or WebSocket.
+#### `question/`
+- Handle CRUD operations of question.
+- Store data in Redis queue and receives predictions from machine learning models via HTTP POST requests on `/questions/answer` route and sends it to client via WebSocket `answer` event.
 - Contains:
-  - `ModelService`: Core logic for sending requests to ML models.
-  - `ModelGateway`: WebSocket gateway to handle real-time inference requests.
-  - `ModelController`: REST API to handle real-time inference requests.
+  - `QuestionSerice`: CRUD logic and push to the Queue logic.
+  - `QuestionGateway`: WebSocket gateway to handle real-time question creation requests.
+  - `QuestionController`: REST API to handle real-time question requests.
+  - `AnswerService`: Logic to collect answers from LM's and send it back to client.
+  - `AnswerController`: REST API to handle answer requests from LM's.
+
+#### `question/`
+- Handle CRUD operations of user.
+- Create and verificate new user or login existing.
+- Contains:
+  - `UserSerice`: CRUD logic.
+  - `UserController`: REST API to handle real-time user requests.
 
 #### `common/`
 - Contains reusable utilities like:
@@ -54,9 +65,10 @@ This project is built using **NestJS**, a progressive Node.js framework for buil
 1. User authenticates via Google → receives JWT.
 2. JWT is attached to protected requests (REST or WebSocket).
 3. `JwtAuthGuard` validates JWT and attaches user info.
-4. Authenticated user sends a request (REST or WebSocket).
-5. The request is processed by the respective service (e.g., `ModelService`).
-6. Result is returned to the client or pushed via WebSocket.
+4. Authenticated user sends a request (WebSocket) and wait for answer or receive an id of question.
+5. The request question is pushed to redis queue (`gpt_queue` and `bert_queue`).
+6. Answer from respective workers then will be received on `/questions/answer` route and collected and stored to DB in AnswerService.
+7. Result is pushed to client via WebSocket with `answer` event.
 
 ---
 

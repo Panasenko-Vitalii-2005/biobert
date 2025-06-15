@@ -30,6 +30,12 @@ import { QuestionService } from './question.service';
 export class QuestionController {
   constructor(private readonly questionService: QuestionService) {}
 
+  /**
+   * Creates a new question for the authenticated user.
+   * @param createDto Question creation data
+   * @param req Request containing authenticated user
+   * @returns Created question
+   */
   @Post()
   @ApiOperation({ summary: 'Create a question' })
   @ApiResponse({ status: 201, description: 'Question created', type: Question })
@@ -41,6 +47,11 @@ export class QuestionController {
     });
   }
 
+  /**
+   * Gets all questions for the currently authenticated user.
+   * @param req Request containing authenticated user
+   * @returns List of questions
+   */
   @Get()
   @ApiOperation({ summary: 'Get all questions for the current user' })
   @ApiResponse({ status: 200, description: 'List of questions', type: [Question] })
@@ -48,6 +59,11 @@ export class QuestionController {
     return this.questionService.findAll(req.user.id);
   }
 
+  /**
+   * Gets a specific question by its ID.
+   * @param id UUID of the question
+   * @returns The question with the given ID
+   */
   @Get(':id')
   @ApiOperation({ summary: 'Get a question by id' })
   @ApiResponse({ status: 200, description: 'Question found', type: Question })
@@ -56,6 +72,12 @@ export class QuestionController {
     return this.questionService.findOne(id);
   }
 
+  /**
+   * Updates a question by ID.
+   * @param id UUID of the question
+   * @param updateDto Update data
+   * @returns Updated question
+   */
   @Patch(':id')
   @ApiOperation({ summary: 'Update a question by id' })
   @ApiResponse({ status: 200, description: 'Question updated', type: Question })
@@ -65,6 +87,11 @@ export class QuestionController {
     return this.questionService.update(id, updateDto);
   }
 
+  /**
+   * Deletes a question by ID.
+   * @param id UUID of the question
+   * @returns Deletion result
+   */
   @Delete(':id')
   @ApiOperation({ summary: 'Delete a question by id' })
   @ApiResponse({ status: 200, description: 'Question deleted' })

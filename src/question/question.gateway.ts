@@ -1,15 +1,22 @@
 import {
-	ConnectedSocket,
-	MessageBody,
-	OnGatewayConnection,
-	SubscribeMessage,
-	WebSocketGateway,
-	WebSocketServer,
-	WsResponse,
+  ConnectedSocket,
+  MessageBody,
+  OnGatewayConnection,
+  SubscribeMessage,
+  WebSocketGateway,
+  WebSocketServer,
+  WsResponse,
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
 import { QuestionService } from './question.service';
 
+/**
+ * WebSocket gateway that handles real-time question submission from clients.
+ * 
+ * - Clients connect via WebSocket.
+ * - Listens for `question` event.
+ * - Sends processed question with `answer` event or error if fails.
+ */
 @WebSocketGateway({
   cors: {
     origin: '*',
@@ -21,10 +28,21 @@ export class QuestionGateway implements OnGatewayConnection {
 
   constructor(private readonly questionService: QuestionService) {}
 
+  /**
+   * Triggered when a new WebSocket client connects.
+   * @param client The connected socket client
+   */
   handleConnection(client: Socket) {
     console.log(`Client connected: ${client.id}`);
   }
 
+  /**
+   * Handles 'question' event from a connected socket client.
+   * 
+   * @param data The question string sent from the client
+   * @param client The socket client sending the question
+   * @returns The created question object or error response
+   */
   @SubscribeMessage('question')
   async handleQuestion(
     @MessageBody() data: string,

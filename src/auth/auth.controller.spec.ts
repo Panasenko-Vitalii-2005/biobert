@@ -20,6 +20,12 @@ describe('AuthController', () => {
           provide: AuthService,
           useValue: {
             generateToken: jest.fn(),
+            getOrCreateUserPassword: jest.fn().mockReturnValue({
+              message: "Account created. Please check your email to activate your account.",
+              email: 'test@gmail.com',
+              status: 'pending_activation'
+            }),
+            getOrCreateUserSSO: jest.fn().mockReturnValue("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9")
           },
         },
       ],
@@ -36,7 +42,7 @@ describe('AuthController', () => {
       email: 'test@example.com',
       name: 'Test User',
     };
-    const mockJwtToken = {
+    const mockJwtTokenParsed = {
       access_token: 'jwt.token.here',
       token_type: 'bearer',
     };
@@ -49,7 +55,7 @@ describe('AuthController', () => {
       data: mockUser,
     });
 
-    (authService.generateToken as jest.Mock).mockResolvedValueOnce(mockJwtToken);
+    (authService.getOrCreateUserSSO as jest.Mock).mockResolvedValueOnce(mockJwtTokenParsed);
 
     const result = await controller.googleAuth(mockCode);
 
@@ -70,12 +76,12 @@ describe('AuthController', () => {
       },
     );
 
-    expect(authService.generateToken).toHaveBeenCalledWith({
+    expect(authService.getOrCreateUserSSO).toHaveBeenCalledWith({
       email: mockUser.email,
       name: mockUser.name,
     });
 
-    expect(result).toEqual(mockJwtToken);
+    expect(result).toEqual(mockJwtTokenParsed);
   });
 
   it('should throw if token exchange fails', async () => {

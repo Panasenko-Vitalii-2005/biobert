@@ -1,6 +1,5 @@
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 import torch
-import json
 
 MODEL_PATH = "OzzeY72/biobert-medical-specialities"
 
@@ -30,4 +29,4 @@ class BioModel():
             "category": predicted_label
         }
 
-        return json.dumps(result)
+        return result

@@ -27,7 +27,7 @@ Content-Type: application/json
 }
 ```
 
-### 2. Username & Password Login (TODO)
+### 2. Username & Password Login
 
 You can also authenticate by sending a POST request to `/auth/login`:
 
@@ -52,37 +52,9 @@ Successful response:
 
 ---
 
-## 📡 REST API
-
-### 🔍 POST /model/question
-
-Send a medical query using REST API:
-
-```http
-POST /model/question
-Authorization: Bearer <your-token>
-Content-Type: application/json
-
-{
-  "text": "complaints"
-}
-```
-
-Successful response:
-
-```json
-{
-  "success": "true",
-  "diagnosis": "Diagnosis",
-  "direction": "Direction"
-}
-```
-
----
-
 ## 🔌 WebSocket API
 
-Connect to WebSocket server `ws://localhost:3000`.
+Connect to WebSocket server `ws://localhost:3000?token="YOUR JWT TOKEN"`.
 
 ### Event: `question`
 
@@ -99,9 +71,14 @@ Connect to WebSocket server `ws://localhost:3000`.
 {
   "event": "result",
   "data": {
-    "success": "true",
-    "diagnosis": "Diagnosis",
-    "direction": "Direction"
+    "id": "77227d97-0ea1-43cb-a70f-13db130780da",
+    "question": "complaints",
+    "user_id": "718da91a-2ca9-421c-b277-f8c15737dedd",
+    "status": "done",
+    "created_at": "2025-06-12T14:14:57.335Z",
+    "direction": "Emergency",
+    "category": "Emergency",
+    "answer": "Diagnosis:  an acute appendicitis and possible treatment is  antibiotics"
   }
 }
 ```
