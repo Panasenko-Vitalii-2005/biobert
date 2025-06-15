@@ -21,8 +21,8 @@ spec:
               value: redis
             - name: REDIS_PORT
               value: "6379"
-            - name: BACKEND_URL
-              value: http://backend:3000/questions/answer
+            - name: BACKEND_HOST
+              value: backend
           ports:
             - containerPort: 5000
 ---

@@ -7,12 +7,17 @@ import requests
 import time
 from flask import Flask, jsonify
 import threading
+import logging
 
 load_dotenv()
 
+logging.basicConfig(level=logging.INFO)
+
 REDIS_HOST = os.getenv('REDIS_HOST')
 REDIS_PORT = os.getenv('REDIS_PORT')
-BACKEND_URL = 'http://localhost:3000/questions/answer'
+BACKEND_HOST = os.getenv('BACKEND_HOST')
+
+BACKEND_URL = f'http://{BACKEND_HOST}:3000/questions/answer'
 
 QUEUE_NAME = 'gpt_queue'
 
@@ -46,10 +51,17 @@ class ModelServer:
     def run_flask(self):
         self.app.run(host='0.0.0.0', port=5000)
 
+    def print_env(self):
+        logging.info(REDIS_HOST)
+        logging.info(REDIS_PORT)
+        logging.info(BACKEND_URL)
+        logging.info(QUEUE_NAME)
+
     def run(self):
         threading.Thread(target=self.run_flask).start()
-
-        print("Worker started. Waiting for tasks... ")
+        logging.info("v0.0.2")
+        logging.info("Worker started. Waiting for tasks...")
+        self.print_env()
 
         while True:
             try:
@@ -57,7 +69,7 @@ class ModelServer:
                 _, data = self.redis.blpop(QUEUE_NAME)
                 task = json.loads(data)
 
-                print(f"Got task: {task['id']}")
+                logging.info(f"Got task: {task['id']}")
 
                 # Process question
                 result = self.process_question(task)
@@ -66,11 +78,10 @@ class ModelServer:
                 response = requests.post(BACKEND_URL, json=result)
 
                 if response.status_code >= 200 and response.status_code < 300:
-                    print(f"Successfully sent result for {task['id']}")
+                    logging.info(f"Successfully sent result for {task['id']}")
                 else:
-                    print(f"Failed to send result for {task['id']}: {response.status_code} - {response.text}")
+                    logging.info(f"Failed to send result for {task['id']}: {response.status_code} - {response.text}")
 
             except Exception as e:
-                print(f"Error: {e}")
+                logging.info(f"Error: {e}")
                 time.sleep(5)
-
