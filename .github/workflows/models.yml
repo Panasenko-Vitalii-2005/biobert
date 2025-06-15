@@ -2,7 +2,7 @@ name: Build & Push All Models
 
 on:
   push:
-    branches: [main, develop, feature/decoupled-models]
+    branches: [main, develop, fix/models-preinstall]
     paths:
       - 'model/**'
 
