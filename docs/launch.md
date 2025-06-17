@@ -72,3 +72,7 @@ To select a model, set DOCKER_MODEL in your .env like:
 DOCKER_MODEL=biobert
 CLASIFICATOR_MODEL=biobert-classificator
 ```
+## 5. ☸ Run with Kubernetes
+```bash
+kubectl apply -f ./k8s/
+```
