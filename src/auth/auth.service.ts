@@ -1,8 +1,10 @@
-import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
-import { UserService } from 'src/user/user.service';
 import { v4 as uuidv4 } from 'uuid';
+import { MailService } from '../mail/mail.service';
+import { User } from '../user/entities/user.entity';
+import { UserService } from '../user/user.service';
 import { LoginDto } from './dto/login.dto';
 import { SignUpDto } from './dto/sign-up.dto';
 
@@ -10,7 +12,8 @@ import { SignUpDto } from './dto/sign-up.dto';
 export class AuthService {
   constructor(
     private readonly jwtService: JwtService,
-    private readonly userService: UserService
+    private readonly userService: UserService,
+    private readonly mailService: MailService,
   ) {}
 
   async hashPassword(plainPassword: string): Promise<string>  {
@@ -29,13 +32,38 @@ export class AuthService {
       dto.password = await this.hashPassword(dto.password!);
       const user = await this.userService.createUser(dto as SignUpDto);
 
-      //await this.userService.sendVerificationEmail(user);
+      this.sendVerificationLink(user);
 
       return {
         message: 'Account created. Please check your email to activate your account.',
         email: user.email,
         status: 'pending_activation',
       };
+    }
+  }
+
+  async sendVerificationLink (user: Partial<User>) {
+    const verification = await this.mailService.createVerificationEmail(user);
+    await this.userService.updateUser(user?.id!, { emailVerification: verification});
+
+    const token = this.jwtService.sign({ userId: user.id, emailVerificationId: verification.id }, { expiresIn: '10h' });
+
+    await this.mailService.sendVerificationEmail(
+      user?.email!, 
+      `http://${process.env.SELF_HOST}/auth/verify-email?token=${token}`
+    );
+  }
+
+  async verifyEmailVerification (token: string) {
+    try {
+      const payload = this.jwtService.verify(token);
+      await this.userService.markEmailVerified(payload.userId);
+    }
+    catch (error) {
+      throw new UnauthorizedException('Invalid or expired token');
+    } 
+    finally {
+      return { url: `http://${process.env.SELF_HOST}/`, statusCode: 302 };
     }
   }
 

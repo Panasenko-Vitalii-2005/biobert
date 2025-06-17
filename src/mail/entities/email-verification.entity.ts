@@ -1,5 +1,5 @@
 import { Column, CreateDateColumn, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { User } from './user.entity';
+import { User } from '../../user/entities/user.entity';
 
 @Entity('email_verifications')
 export class EmailVerification {
@@ -12,9 +12,6 @@ export class EmailVerification {
 
   @Column({ unique: true })
   user_id: string;
-
-  @Column()
-  token: string;
 
   @Column({ name: 'expires_at', type: 'timestamp' })
   expiresAt: Date;
