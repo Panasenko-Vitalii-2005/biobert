@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Get, HttpException, Post, Query, Redirect } from '@nestjs/common';
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import axios from 'axios';
 import { AuthService } from './auth.service';
@@ -23,6 +23,24 @@ export class AuthController {
   @ApiResponse({ status: 200, description: 'Returns access token if successful' })
   async login(@Body() dto: LoginDto) {
     return await this.authService.getOrCreateUserPassword(dto);
+  }
+
+  @Get('verify-email')
+  @ApiOperation({ summary: 'Verify email chalange' })
+  @ApiResponse({ status: 302, description: 'Redirect to main page if successful' })
+  @Redirect()
+  async verifyEmail(@Query('token') token: string) {
+    return await this.authService.verifyEmailVerification(token);
+  }
+
+  //ONLY IN DEV MODE
+  @Get('google/callback')
+  async googleAuthDev(@Query('code') code: string) {
+    if (process.env.NODE_ENV !== 'debug') {
+      return new HttpException("Not found", 404);
+    }
+
+    return { code };
   }
 
   @Post('google')

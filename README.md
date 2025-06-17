@@ -9,6 +9,7 @@
 - Passport.js + Google OAuth 2.0
 - JWT
 - Swagger (Document API)
+- Kubernetes (KEDA)
 - Docker
 - Flast (For LM)
 
@@ -20,10 +21,13 @@
 ├── model/                 # Individual ML models (each with its own Dockerfile)
 ├── src/                   # Backend API logic (NestJS)
 │   ├── auth/              # Google SSO and JWT authentication module
-│   ├── model/             # Module for communicating with ML models
+│   ├── question/          # Module with CRUD operations for question and send question in queue for LMs
 │   ├── common/            # Shared files (e.g., global filters)
 │   ├── socket/            # WebSocket (Socket.IO) gateway and handlers
 │   ├── routes/            # REST API routes
+│   ├── user/              # User CRUD
+│   ├── mail/              # Mail module to send verification link
+│   ├── redis/             # Redis module with Proxy pattern to store value in cache and in db simultaneously
 │   └── main.ts            # NestJS application bootstrap
 ├── test/                  # Jest unit/integration test configuration
 ├── docker-compose.yml     # Docker orchestration file

@@ -11,11 +11,19 @@ export class UserService {
 		@InjectRepository(User)
 		private userRepo: Repository<User>,
 	){}
-
+  
 	async createUser(createUserDto: CreateUserDto) {
 		const user = this.userRepo.create(createUserDto);
 		user.id = uuidv4();
 		return await this.userRepo.save(user);
+	}	
+
+	async markEmailVerified(userId: string) {
+		this.updateUser(userId, { verified: true });
+	}
+
+	async updateUser(userId: string, user: Partial<User>) {
+		return await this.userRepo.update(userId, {...user});
 	}
 
 	async findUser(email: string) {

@@ -23,6 +23,11 @@ services:
       - GOOGLE_CALLBACK_URL=${GOOGLE_CALLBACK_URL}
       - DOCKER_MODEL=ozzey72/biobert-llm-${DOCKER_MODEL}:latest
       - NODE_ENV=${NODE_ENV}
+      - SELF_HOST=${SELF_HOST}
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
     depends_on:
       - model
       - postgres

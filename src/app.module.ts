@@ -4,11 +4,12 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { HttpModule } from '@nestjs/axios';
 import { AuthModule } from './auth/auth.module';
+import { EmailVerification } from './mail/entities/email-verification.entity';
+import { MailModule } from './mail/mail.module';
 import { Question } from './question/entities/question.entity';
 import { QuestionModule } from './question/question.module';
 import { RedisModule } from './redis/redis.module'; // ⬅️ імпорт власного RedisModule
 import { SocketModule } from './socket/socket.module';
-import { EmailVerification } from './user/entities/email-verification.entity';
 import { User } from './user/entities/user.entity';
 import { UserModule } from './user/user.module';
 
@@ -40,6 +41,7 @@ import { UserModule } from './user/user.module';
     HttpModule,
     SocketModule,
     UserModule,
+    MailModule,
   ],
   providers: [],
 })
