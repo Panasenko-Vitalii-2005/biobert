@@ -25,8 +25,6 @@ export class UserService {
 	async updateUser(userId: string, user: Partial<User>) {
 		return await this.userRepo.update(userId, {...user});
 	}
-}
-	}
 
 	async findUser(email: string) {
 		return this.userRepo.findOne({where:{ email }});

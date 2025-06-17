@@ -8,10 +8,11 @@ import { EmailVerification } from './entities/email-verification.entity';
 
 @Injectable()
 export class MailService {
-    constructor(
-			@InjectRepository(EmailVerification)
-			private emailVerificationRepo: Repository<EmailVerification>,
-    ){}
+	constructor(
+		@InjectRepository(EmailVerification)
+		private emailVerificationRepo: Repository<EmailVerification>,
+	){}
+	
   private transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port: Number(process.env.SMTP_PORT),
