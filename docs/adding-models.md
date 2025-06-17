@@ -13,13 +13,15 @@ mkdir model/mynewmodel
 ```
 Include the following files inside:
 
-- Dockerfile — to install dependencies and run the model (use ozzey72/biobert-llm-base-cpu:latest) 
-with torch, transformers, flask, protobuf, sacremoses, redis dependencies installed
+- Dockerfile — to install dependencies and run the model (use `ozzey72/biobert-llm-base-cpu:latest` container as base to use
+ torch, transformers, flask, protobuf, sacremoses, redis, python-dotenv dependencies installed)
 
 - requirements.txt
 
 - model_server.py — just copy this file from `example/` folder. This file have logic to pull questions from Redis with 
 BLOP and pass it to model. If your model is `BERT` you need to set `QUEUE_NAME=bert_queue`, but if your model is `GPT` you need to set `QUEUE_NAME=gpt_queue`
+
+- index.py — take this file from example. It only needed to bind your `model.py` to your `model_server.py`
 
 - model.py or equivalent script to serve the model.
 

@@ -69,7 +69,7 @@ Connect to WebSocket server `ws://localhost:3000?token="YOUR JWT TOKEN"`.
 
 ```json
 {
-  "event": "result",
+  "event": "answer",
   "data": {
     "id": "77227d97-0ea1-43cb-a70f-13db130780da",
     "question": "complaints",
@@ -88,4 +88,3 @@ Connect to WebSocket server `ws://localhost:3000?token="YOUR JWT TOKEN"`.
 ## ✅ Notes
 
 - You must **authorize first** before accessing the REST or WebSocket endpoints.
-- Models are served dynamically based on the `DOCKER_MODEL` setting therefore response may be different.
