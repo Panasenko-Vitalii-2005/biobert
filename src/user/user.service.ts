@@ -8,14 +8,10 @@ import { User } from './entities/user.entity';
 @Injectable()
 export class UserService {
 	constructor(
-			@InjectRepository(User)
-			private userRepo: Repository<User>,
+		@InjectRepository(User)
+		private userRepo: Repository<User>,
 	){}
-
-	async findUser(email: string) {
-			return this.userRepo.findOne({where:{ email }});
-	}
-
+  
 	async createUser(createUserDto: CreateUserDto) {
 		const user = this.userRepo.create(createUserDto);
 		user.id = uuidv4();
@@ -28,5 +24,11 @@ export class UserService {
 
 	async updateUser(userId: string, user: Partial<User>) {
 		return await this.userRepo.update(userId, {...user});
+	}
+}
+	}
+
+	async findUser(email: string) {
+		return this.userRepo.findOne({where:{ email }});
 	}
 }

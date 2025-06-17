@@ -5,10 +5,24 @@ import { UserService } from './user.service';
 describe('UserController', () => {
   let controller: UserController;
 
+  const mockUserRepository = {
+    create: jest.fn(),
+    save: jest.fn(),
+    findOne: jest.fn(),
+  };
+
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [UserController],
-      providers: [UserService],
+      providers: [
+        {
+          provide: UserService,
+          useValue: {
+            findUser: jest.fn().mockReturnValue(null)
+          }
+        },
+      ],
+      
     }).compile();
 
     controller = module.get<UserController>(UserController);

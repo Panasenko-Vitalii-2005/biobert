@@ -21,7 +21,8 @@ import { UserModule } from './user/user.module';
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (configService: ConfigService) => ({
+      useFactory: (configService: ConfigService) => { 
+        return ({
         type: 'postgres',
         entities: [Question, User, EmailVerification],
         host: configService.get('POSTGRES_HOST'),
@@ -31,7 +32,7 @@ import { UserModule } from './user/user.module';
         database: configService.get('POSTGRES_DB'),
         autoLoadEntities: true,
         synchronize: configService.get('NODE_ENV') == 'debug', // ❗ не використовуй у проді
-      }),
+      })},
     }),
 
     RedisModule,

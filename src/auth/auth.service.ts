@@ -77,8 +77,7 @@ export class AuthService {
     }
   }
 
-  async generateToken(user: any) {
-    //USER OBJECT IS TEMPORARY
+  private async generateToken(user: any) {
     const payload = process.env.NODE_ENV === 'debug' ? 
       { email: user.email, name: user.name, sub: uuidv4()}
       : { email: user.email, name: user.name, sub: user.id }
