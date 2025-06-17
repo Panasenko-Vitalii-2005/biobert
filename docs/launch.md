@@ -13,6 +13,8 @@ cd BiOBERT-LLM-Backend
 ```bash
 cp .env.scheme .env
 ```
+You only need to change variables that marked as **You need to specify yours**
+
 Edit the .env file and provide:
 - `CLIENT_ID` and `CLIENT_SECRET` (from Google OAuth2) **You need to specify yours**
 - `GOOGLE_CALLBACK_URL` - route on which Google API must redirect default: `http://localhost:3000/auth/google/callback`
