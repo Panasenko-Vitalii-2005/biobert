@@ -75,8 +75,8 @@ describe('AuthService', () => {
   });
 
   it('getOrCreateUserSSO should create JWT token', async () => {
-    const user = { email: 'test@example.com', name: 'Test User' };
-    const result = await service.getOrCreateUserSSO(user);
+    const user = { email: 'test@example.com', name: 'Test User', id: '1' };
+    const result = await service.getOrCreateUserGoogle(user);
 
     expect(result).toEqual({"access_token": "mocked-jwt-token", "token_type": "bearer"});
     expect(jwtService.sign).toHaveBeenCalledWith(

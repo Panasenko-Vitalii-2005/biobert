@@ -55,7 +55,7 @@ describe('AuthController', () => {
       data: mockUser,
     });
 
-    (authService.getOrCreateUserSSO as jest.Mock).mockResolvedValueOnce(mockJwtTokenParsed);
+    (authService.getOrCreateUserGoogle as jest.Mock).mockResolvedValueOnce(mockJwtTokenParsed);
 
     const result = await controller.googleAuth(mockCode);
 
@@ -76,7 +76,7 @@ describe('AuthController', () => {
       },
     );
 
-    expect(authService.getOrCreateUserSSO).toHaveBeenCalledWith({
+    expect(authService.getOrCreateUserGoogle).toHaveBeenCalledWith({
       email: mockUser.email,
       name: mockUser.name,
     });

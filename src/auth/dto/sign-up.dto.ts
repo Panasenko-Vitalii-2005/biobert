@@ -14,5 +14,5 @@ export class SignUpDto {
   @IsOptional()
   @IsString()
   @MinLength(6)
-  password?: string;
+  password: string;
 }

@@ -1,9 +1,11 @@
-import { Body, Controller, Get, HttpException, Post, Query, Redirect } from '@nestjs/common';
+import { Body, Controller, Get, HttpException, Post, Query, Redirect, UseGuards } from '@nestjs/common';
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import axios from 'axios';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
 import { SignUpDto } from './dto/sign-up.dto';
+import { TelegramAuthDto } from './dto/telegram-auth.dto';
+import { TelegramAuthGuard } from './guards/telegram-auth.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -66,11 +68,12 @@ export class AuthController {
     });
 
     const user = userInfo.data;
-    return await this.authService.getOrCreateUserSSO(user);
-    //TODO call auth.service function to create new User or find existing in DB and generate token.
-    // return this.authService.generateToken({
-    //   email: user.email,
-    //   name: user.name,
-    // });
+    return await this.authService.getOrCreateUserGoogle(user);
+  }
+
+  @Post('telegram')
+  @UseGuards(TelegramAuthGuard)
+  async telegramAuth(@Body() dto: TelegramAuthDto) {
+    return await this.authService.getOrCreateUserTelegram(dto);
   }
 }
