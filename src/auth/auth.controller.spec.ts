@@ -25,7 +25,8 @@ describe('AuthController', () => {
               email: 'test@gmail.com',
               status: 'pending_activation'
             }),
-            getOrCreateUserSSO: jest.fn().mockReturnValue("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9")
+            getOrCreateUserGoogle: jest.fn().mockReturnValue("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"),
+            getOrCreateUserTelegram: jest.fn().mockReturnValue("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9")
           },
         },
       ],
@@ -35,7 +36,7 @@ describe('AuthController', () => {
     authService = module.get<AuthService>(AuthService);
   });
 
-  it('should exchange code for token and return generated JWT', async () => {
+  it('should exchange code from Google for token and return generated JWT', async () => {
     const mockCode = 'mock-google-code';
     const mockAccessToken = 'mock-access-token';
     const mockUser = {
@@ -55,7 +56,7 @@ describe('AuthController', () => {
       data: mockUser,
     });
 
-    (authService.getOrCreateUserSSO as jest.Mock).mockResolvedValueOnce(mockJwtTokenParsed);
+    (authService.getOrCreateUserGoogle as jest.Mock).mockResolvedValueOnce(mockJwtTokenParsed);
 
     const result = await controller.googleAuth(mockCode);
 
@@ -76,9 +77,44 @@ describe('AuthController', () => {
       },
     );
 
-    expect(authService.getOrCreateUserSSO).toHaveBeenCalledWith({
+    expect(authService.getOrCreateUserGoogle).toHaveBeenCalledWith({
       email: mockUser.email,
       name: mockUser.name,
+    });
+
+    expect(result).toEqual(mockJwtTokenParsed);
+  });
+
+  it('should issue token from Telegram and return generated JWT', async () => {
+    const mockTelegramAuthDto = {
+      telegram_username: "Telegram User",
+      telegram_user_id: "123",
+      hash: "none",
+      secret: "secret"
+    };
+
+    const mockAccessToken = 'mock-access-token';
+
+    const mockUser = {
+      name: "Telegram User",
+      verified: true,
+      telegram_id: "123"
+    };
+
+    const mockJwtTokenParsed = {
+      access_token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9',
+      token_type: 'bearer',
+    };
+   
+    (authService.getOrCreateUserTelegram as jest.Mock).mockResolvedValueOnce(mockJwtTokenParsed);
+
+    const result = await controller.telegramAuth(mockTelegramAuthDto);
+
+    expect(authService.getOrCreateUserTelegram).toHaveBeenCalledWith({
+      telegram_username: "Telegram User",
+      telegram_user_id: "123",
+      hash: "none",
+      secret: "secret"
     });
 
     expect(result).toEqual(mockJwtTokenParsed);

@@ -29,4 +29,12 @@ export class UserService {
 	async findUser(email: string) {
 		return this.userRepo.findOne({where:{ email }});
 	}
+
+	async findUserByGoogleId(google_id: string) {
+		return this.userRepo.findOne({where:{ google_id }});
+	}
+
+	async findUserByTelegramId(telegram_id: string) {
+		return this.userRepo.findOne({where:{ telegram_id }});
+	}
 }
