@@ -75,6 +75,9 @@ DOCKER_MODEL=biobert
 CLASIFICATOR_MODEL=biobert-classificator
 ```
 ## 5. ☸ Run with Kubernetes
+
+Before launching you need to install Helm and KEDA [KEDA installation guide](https://keda.sh/docs/2.17/deploy/)
 ```bash
+kubectl create namespace kubernetes-dashboard
 kubectl apply -f ./k8s/
 ```
