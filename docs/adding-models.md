@@ -19,7 +19,7 @@ Include the following files inside:
 - requirements.txt
 
 - model_server.py — just copy this file from `example/` folder. This file have logic to pull questions from Redis with 
-BLOP and pass it to model. If your model is `BERT` you need to set `QUEUE_NAME=bert_queue`, but if your model is `GPT` you need to set `QUEUE_NAME=gpt_queue`
+BLOP and pass it to model. If your model is `BERT` you need to set `QUEUE_NAME=bert_queue`, but if your model is `GPT` you need to set `QUEUE_NAME=gpt_queue` and to send answers back to backend you need to set `MODEL_WORKER_SECRET` with value that used in backend.
 
 - index.py — take this file from example. It only needed to bind your `model.py` to your `model_server.py`
 

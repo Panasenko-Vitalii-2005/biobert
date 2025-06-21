@@ -8,6 +8,7 @@ export class CreateQuestionDto {
 export class AnswerQuestionDto {
     id: string;
     status: QuestionStatus;
+    secret: string;
     answer?: string | null;
     category?: string | null;
     direction?: string | null;

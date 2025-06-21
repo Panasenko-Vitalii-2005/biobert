@@ -35,7 +35,8 @@ describe('AnswerController', () => {
         answer: '42',
         category: 'science',
         direction: 'forward',
-        status: QuestionStatus.PROCESSING
+        status: QuestionStatus.PROCESSING,
+        secret: 'model-worker-secret'
       };
 
       mockAnswerService.answer.mockResolvedValue(undefined);

@@ -16,6 +16,7 @@ logging.basicConfig(level=logging.INFO)
 REDIS_HOST = os.getenv('REDIS_HOST')
 REDIS_PORT = os.getenv('REDIS_PORT')
 BACKEND_HOST = os.getenv('BACKEND_HOST')
+MODEL_WORKER_SECRET = os.getenv('MODEL_WORKER_SECRET')
 
 BACKEND_URL = f'http://{BACKEND_HOST}:3000/questions/answer'
 
@@ -44,7 +45,8 @@ class ModelServer:
         result = {
             'id': task['id'],
             **answer,
-            'status': 'processing'
+            'status': 'processing',
+            'secret': MODEL_WORKER_SECRET
         }
         return result
 

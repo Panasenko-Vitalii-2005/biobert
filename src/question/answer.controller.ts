@@ -2,7 +2,8 @@ import {
   Body,
   Controller,
   Post,
-  Request
+  Request,
+  UseGuards
 } from '@nestjs/common';
 import {
   ApiBody,
@@ -13,6 +14,7 @@ import {
 import { AnswerService } from './answer.service';
 import { AnswerQuestionDto } from './dto/create-question.dto';
 import { Question } from './entities/question.entity';
+import { ModelWorkerGuard } from './guards/model-worker.guard';
 
 @ApiTags('Questions')
 @Controller('questions')
@@ -30,7 +32,7 @@ export class AnswerController {
    * @returns Confirmation string
    */
   @Post("answer")
-  //@UseGuards(LocalNetworkGuard)
+  @UseGuards(ModelWorkerGuard)
   @ApiOperation({ summary: 'Receive an answer' })
   @ApiResponse({ status: 201, description: 'Answer accepted', type: Question })
   @ApiBody({ type: AnswerQuestionDto })
