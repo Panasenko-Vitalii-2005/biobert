@@ -1,7 +1,7 @@
 from transformers import BioGptForCausalLM, BioGptTokenizer
 import torch
 
-MODEL_PATH = "microsoft/BioGPT-Large"
+MODEL_PATH = "microsoft/biogpt"
 
 def remove_tags(text: str):
     text = text.replace(" FREETEXT", "")
