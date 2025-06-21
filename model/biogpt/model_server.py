@@ -35,7 +35,7 @@ class ModelServer:
         def health():
             return jsonify({"status": "ok"}), 200
 
-    #Porcess question with model and return result in conventional form
+    #Porcess question with model and return result in conventional forms
     def process_question(self, task):
         question = task.get('question')
 
