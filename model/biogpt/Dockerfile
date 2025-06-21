@@ -5,8 +5,8 @@ FROM ozzey72/biobert-llm-base-cpu:latest
 
 RUN python -c "\
 from transformers import BioGptForCausalLM, BioGptTokenizer; \
-BioGptTokenizer.from_pretrained('microsoft/BioGPT-Large'); \
-BioGptForCausalLM.from_pretrained('microsoft/BioGPT-Large')"
+BioGptTokenizer.from_pretrained('microsoft/biogpt'); \
+BioGptForCausalLM.from_pretrained('microsoft/biogpt')"
 
 WORKDIR /app
 COPY . .
