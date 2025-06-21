@@ -35,6 +35,7 @@ Edit the .env file and provide:
 - `SMTP_PASS` - password from smtp, if password contains spaces you must wrap it in `""` **You need to specify yours**
 - `NODE_ENV` - specifies wich enviroment variable to use. **For first test start use with `debug`**
 - `TG_BOT_SECRET` - used to protect tg token endpoint default: `telegram-secret` **Change in prod!**
+- `MODEL_WORKER_SECRET` - used to protect `/questions/answer` endpoint default: `model-worker-secret` **Change in prod!**
 
 `SMTP_USER` can be took as your google email and `SMTP_PASS` can be retrieved from Google Account manager after enabling two-factor authentification and add App Password - this 16 symbol password is `SMTP_PASSWORD`
 

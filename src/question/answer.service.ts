@@ -21,10 +21,11 @@ export class AnswerService {
    */
   async answer(answerDto: AnswerQuestionDto) {
     const question = await this.questionService.findOne(answerDto.id);
+    const { secret, ...answer } = answerDto;
 
     const updated_question = {
         ...question!,
-        ...answerDto,
+        ...answer,
     }
 
     const isDone = updated_question.answer && updated_question.category && updated_question.direction;
