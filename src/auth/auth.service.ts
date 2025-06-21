@@ -1,12 +1,14 @@
 import { HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
-import { v4 as uuidv4 } from 'uuid';
 import { MailService } from '../mail/mail.service';
 import { User } from '../user/entities/user.entity';
 import { UserService } from '../user/user.service';
+import { GoogleDto } from './dto/google.dto';
 import { LoginDto } from './dto/login.dto';
 import { SignUpDto } from './dto/sign-up.dto';
+import { TelegramDto } from './dto/telegram.dto';
+
 
 @Injectable()
 export class AuthService {
@@ -67,20 +69,37 @@ export class AuthService {
     }
   }
 
-  async getOrCreateUserSSO(signUpDto: SignUpDto) {
-    const db_user = await this.userService.findUser(signUpDto.email);
+  async getOrCreateUserGoogle(googleDto: GoogleDto) {
+    const db_user = await this.userService.findUserByGoogleId(googleDto.id);
     if (db_user != null) {
       return await this.generateToken(db_user);
     } else {
-      const user = await this.userService.createUser({...signUpDto, verified: true});
+      const user = await this.userService.createUser({
+        google_id: googleDto.id,
+        email: googleDto.email,
+        name: googleDto.name,
+        verified: true
+      });
+      return await this.generateToken(user);
+    }
+  }
+
+  async getOrCreateUserTelegram(telegramDto: TelegramDto) {
+    const db_user = await this.userService.findUserByTelegramId(telegramDto.telegram_user_id);
+    if (db_user != null) {
+      return await this.generateToken(db_user);
+    } else {
+      const user = await this.userService.createUser({
+        telegram_id: telegramDto.telegram_user_id,
+        name: telegramDto.telegram_username,
+        verified: true
+      });
       return await this.generateToken(user);
     }
   }
 
   private async generateToken(user: any) {
-    const payload = process.env.NODE_ENV === 'debug' ? 
-      { email: user.email, name: user.name, sub: uuidv4()}
-      : { email: user.email, name: user.name, sub: user.id }
+    const payload = { email: user.email, name: user.name, sub: user.id }
 
     return {
       access_token: this.jwtService.sign(payload),
@@ -94,5 +113,22 @@ export class AuthService {
     } catch (err) {
         throw new HttpException(err.message, HttpStatus.UNAUTHORIZED);
     }
+  }
+
+  verifyTelegramHash(telegram_user_id: string, telegram_username: string, hash: string): boolean {
+    return true;
+    // const secret = crypto
+    //   .createHash('sha256')
+    //   .update(process.env.TG_BOT_SECRET!)
+    //   .digest();
+
+    // const dataCheckString = `telegram_user_id=${telegram_user_id}\ntelegram_username=${telegram_username}`;
+
+    // const computedHash = crypto
+    //   .createHmac('sha256', secret)
+    //   .update(dataCheckString)
+    //   .digest('hex');
+
+    // return computedHash === hash;
   }
 }

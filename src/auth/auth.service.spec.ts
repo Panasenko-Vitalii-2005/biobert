@@ -42,7 +42,9 @@ describe('AuthService', () => {
           useValue: {
             findUser: jest.fn().mockReturnValue(null),
             createUser: jest.fn().mockReturnValue(userMock),
-            updateUser: jest.fn().mockReturnValue(userMock)
+            updateUser: jest.fn().mockReturnValue(userMock),
+            findUserByGoogleId: jest.fn().mockReturnValue(userMock),
+            findUserByTelegramId: jest.fn().mockReturnValue(userMock)
           }
         },
         {
@@ -74,9 +76,19 @@ describe('AuthService', () => {
     });
   });
 
-  it('getOrCreateUserSSO should create JWT token', async () => {
-    const user = { email: 'test@example.com', name: 'Test User' };
-    const result = await service.getOrCreateUserSSO(user);
+  it('getOrCreateUserGoogle should create JWT token', async () => {
+    const user = { email: 'test@example.com', name: 'Test User', id: '1' };
+    const result = await service.getOrCreateUserGoogle(user);
+
+    expect(result).toEqual({"access_token": "mocked-jwt-token", "token_type": "bearer"});
+    expect(jwtService.sign).toHaveBeenCalledWith(
+      { email: 'test@example.com', name: 'Test User', sub: '123' }
+    );
+  });
+
+  it('getOrCreateUserTelegram should create JWT token', async () => {
+    const telegram_user = { telegram_username: 'Telegram User', telegram_user_id: '123'};
+    const result = await service.getOrCreateUserTelegram(telegram_user);
 
     expect(result).toEqual({"access_token": "mocked-jwt-token", "token_type": "bearer"});
     expect(jwtService.sign).toHaveBeenCalledWith(

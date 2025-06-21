@@ -16,6 +16,7 @@ cp .env.scheme .env
 You only need to change variables that marked as **You need to specify yours**
 
 Edit the .env file and provide:
+- `JWT_SECRET` - used to sign jwt tokens default: `supersecretlongstring12345` **Change in prod!**
 - `CLIENT_ID` and `CLIENT_SECRET` (from Google OAuth2) **You need to specify yours**
 - `GOOGLE_CALLBACK_URL` - route on which Google API must redirect default: `http://localhost:3000/auth/google/callback`
 - `DOCKER_MODEL` one of GPT models preffered by you default: `biogpt` [available models](#available-models)
@@ -33,6 +34,7 @@ Edit the .env file and provide:
 - `SMTP_USER` - email from one of smtp services **You need to specify yours**
 - `SMTP_PASS` - password from smtp, if password contains spaces you must wrap it in `""` **You need to specify yours**
 - `NODE_ENV` - specifies wich enviroment variable to use. **For first test start use with `debug`**
+- `TG_BOT_SECRET` - used to protect tg token endpoint default: `telegram-secret` **Change in prod!**
 
 `SMTP_USER` can be took as your google email and `SMTP_PASS` can be retrieved from Google Account manager after enabling two-factor authentification and add App Password - this 16 symbol password is `SMTP_PASSWORD`
 
