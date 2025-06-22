@@ -12,9 +12,5 @@ export class TelegramAuthDto {
 
   @ApiProperty()
   @IsString()
-  hash: string;
-
-  @ApiProperty()
-  @IsString()
   secret: string;
 }

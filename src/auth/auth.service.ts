@@ -114,21 +114,4 @@ export class AuthService {
         throw new HttpException(err.message, HttpStatus.UNAUTHORIZED);
     }
   }
-
-  verifyTelegramHash(telegram_user_id: string, telegram_username: string, hash: string): boolean {
-    return true;
-    // const secret = crypto
-    //   .createHash('sha256')
-    //   .update(process.env.TG_BOT_SECRET!)
-    //   .digest();
-
-    // const dataCheckString = `telegram_user_id=${telegram_user_id}\ntelegram_username=${telegram_username}`;
-
-    // const computedHash = crypto
-    //   .createHmac('sha256', secret)
-    //   .update(dataCheckString)
-    //   .digest('hex');
-
-    // return computedHash === hash;
-  }
 }
