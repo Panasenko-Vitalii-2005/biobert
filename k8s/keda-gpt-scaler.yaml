@@ -10,6 +10,6 @@ spec:
   triggers:
     - type: redis
       metadata:
-        address: redis:6379
+        address: redis.default.svc.cluster.local:6379
         listName: gpt_queue
-        listLength: "10"
+        listLength: "5"
