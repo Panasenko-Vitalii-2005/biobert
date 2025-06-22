@@ -3,6 +3,11 @@
 # With installed packages: torch, transformers, flask, protobuf, sacremoses
 FROM ozzey72/biobert-llm-base-cpu:latest
 
+RUN python -c "\
+from transformers import BioGptForCausalLM, BioGptTokenizer; \
+BioGptTokenizer.from_pretrained('microsoft/biogpt'); \
+BioGptForCausalLM.from_pretrained('microsoft/biogpt')"
+
 WORKDIR /app
 COPY . .
 # RUN pip install -r requirements.txt

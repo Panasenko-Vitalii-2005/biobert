@@ -1,10 +1,49 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Get, HttpException, Post, Query, Redirect, UseGuards } from '@nestjs/common';
+import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import axios from 'axios';
 import { AuthService } from './auth.service';
+import { LoginDto } from './dto/login.dto';
+import { SignUpDto } from './dto/sign-up.dto';
+import { TelegramAuthDto } from './dto/telegram-auth.dto';
+import { TelegramAuthGuard } from './guards/telegram-auth.guard';
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
+
+  @Post('signup')
+  @ApiOperation({ summary: 'Register a new user' })
+  @ApiBody({ type: SignUpDto })
+  @ApiResponse({ status: 201, description: 'User registered or logged in (password matched)' })
+  async signup(@Body() dto: SignUpDto) {
+    return await this.authService.getOrCreateUserPassword(dto);
+  }
+
+  @Post('login')
+  @ApiOperation({ summary: 'Login existing user' })
+  @ApiBody({ type: LoginDto })
+  @ApiResponse({ status: 200, description: 'Returns access token if successful' })
+  async login(@Body() dto: LoginDto) {
+    return await this.authService.getOrCreateUserPassword(dto);
+  }
+
+  @Get('verify-email')
+  @ApiOperation({ summary: 'Verify email chalange' })
+  @ApiResponse({ status: 302, description: 'Redirect to main page if successful' })
+  @Redirect()
+  async verifyEmail(@Query('token') token: string) {
+    return await this.authService.verifyEmailVerification(token);
+  }
+
+  //ONLY IN DEV MODE
+  @Get('google/callback')
+  async googleAuthDev(@Query('code') code: string) {
+    if (process.env.NODE_ENV !== 'debug') {
+      return new HttpException("Not found", 404);
+    }
+
+    return { code };
+  }
 
   @Post('google')
   async googleAuth(@Body('code') code: string) {
@@ -29,10 +68,12 @@ export class AuthController {
     });
 
     const user = userInfo.data;
-    //TODO call auth.service function to create new User or find existing in DB and generate token.
-    return this.authService.generateToken({
-      email: user.email,
-      name: user.name,
-    });
+    return await this.authService.getOrCreateUserGoogle(user);
+  }
+
+  @Post('telegram')
+  @UseGuards(TelegramAuthGuard)
+  async telegramAuth(@Body() dto: TelegramAuthDto) {
+    return await this.authService.getOrCreateUserTelegram(dto);
   }
 }

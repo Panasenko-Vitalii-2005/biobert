@@ -2,9 +2,9 @@ name: Build & Push All Models
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
     paths:
-      - 'model/**'
+      - 'model/biobert/**'
 
 jobs:
   build-and-push-models:
@@ -12,10 +12,7 @@ jobs:
     strategy:
       matrix:
         model:
-          - base-cpu
           - biobert
-          - biogpt
-          - biobert-classificator
 
     steps:
       - name: Checkout code

@@ -4,12 +4,7 @@ You can easily integrate new transformer-based models using the following steps:
 
 ## 1. Add a New Model Directory
 
-Your model must run its own server accessible on port ```5000```, and expose an HTTP POST endpoint at the path ```/process```.
-The server should accept a JSON body with the following format:
-
-```json
-{ "text": "Your input query here" }
-```
+Optional your model may run its own server on port ```5000```, and expose an HTTP GET endpoint at the path ```/health```.
 
 Inside the `model/` folder, create a new directory:
 
@@ -18,10 +13,15 @@ mkdir model/mynewmodel
 ```
 Include the following files inside:
 
-- Dockerfile — to install dependencies and run the model (use ozzey72/biobert-llm-base-cpu:latest) 
-with torch, transformers, flask, protobuf, sacremoses dependencies installed
+- Dockerfile — to install dependencies and run the model (use `ozzey72/biobert-llm-base-cpu:latest` container as base to use
+ torch, transformers, flask, protobuf, sacremoses, redis, python-dotenv dependencies installed)
 
 - requirements.txt
+
+- model_server.py — just copy this file from `example/` folder. This file have logic to pull questions from Redis with 
+BLOP and pass it to model. If your model is `BERT` you need to set `QUEUE_NAME=bert_queue`, but if your model is `GPT` you need to set `QUEUE_NAME=gpt_queue` and to send answers back to backend you need to set `MODEL_WORKER_SECRET` with value that used in backend.
+
+- index.py — take this file from example. It only needed to bind your `model.py` to your `model_server.py`
 
 - model.py or equivalent script to serve the model.
 
@@ -42,10 +42,10 @@ class BioModel():
     #Your custom model logic with json return and query argument
     def process(self, query):
         # Model logic
-        return jsonify({
-            "direction": "",
-            "specialist": ""
-        })
+        return {
+            direction: "",
+            specialist: ""
+        }
 ```
 
 Or you can use `example` folder in `model/` directory.
@@ -59,6 +59,7 @@ FROM ozzey72/biobert-llm-base-cpu:latest
 
 WORKDIR /app
 COPY . .
+# If you have different requirements from that installed in base-cpu container
 # RUN pip install -r requirements.txt
 
 EXPOSE 5000

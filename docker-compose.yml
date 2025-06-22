@@ -1,28 +1,115 @@
+version: '3.9'
+
 services:
   backend:
+    container_name: ozzey72/biobert-llm-backend
     build:
       context: .
     ports:
       - "3000:3000"
     environment:
-      - MODEL_HOST=model:5000
+      - REDIS_HOST=redis
+      - REDIS_PORT=${REDIS_PORT}
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
       - PORT=${PORT}
       - JWT_SECRET=${JWT_SECRET}
       - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
       - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
       - GOOGLE_CALLBACK_URL=${GOOGLE_CALLBACK_URL}
       - DOCKER_MODEL=ozzey72/biobert-llm-${DOCKER_MODEL}:latest
+      - NODE_ENV=${NODE_ENV}
+      - SELF_HOST=${SELF_HOST}
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      - TG_BOT_SECRET=${TG_BOT_SECRET}
+      - MODEL_WORKER_SECRET=${MODEL_WORKER_SECRET}
     depends_on:
       - model
+      - postgres
+      - redis
+      - clasificator
     networks:
       - app-network
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '2.0'
+    # cpuset: "7,8"
 
   model:
     image: ozzey72/biobert-llm-${DOCKER_MODEL}:latest
     ports:
       - "5000:5000"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=${REDIS_PORT}
+      - BACKEND_HOST=backend
+      - MODEL_WORKER_SECRET=${MODEL_WORKER_SECRET}
     networks:
       - app-network
+    deploy:
+      resources:
+        limits:
+          cpus: '7.0'
+    cpuset: "0,1,2,3,4,5,6"
+
+  clasificator:
+    image: ozzey72/biobert-llm-${CLASIFICATOR_MODEL}:latest
+    ports:
+      - "5001:5000"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=${REDIS_PORT}
+      - BACKEND_HOST=backend
+      - MODEL_WORKER_SECRET=${MODEL_WORKER_SECRET}
+    networks:
+      - app-network
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '3.0'
+    # cpuset: "9,10,11"
+
+  postgres:
+    image: postgres:14
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - app-network
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '1.0'
+    # cpuset: "12"
+
+  redis:
+    image: redis:6.2
+    restart: always
+    ports:
+      - "${REDIS_PORT}:6379"
+    networks:
+      - app-network
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '1.0'
+    # cpuset: "13"
+
+volumes:
+  pgdata:
 
 networks:
   app-network:

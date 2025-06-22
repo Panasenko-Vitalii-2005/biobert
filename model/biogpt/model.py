@@ -1,9 +1,7 @@
 from transformers import BioGptForCausalLM, BioGptTokenizer
 import torch
-import json
-from flask import jsonify
 
-MODEL_PATH = "microsoft/BioGPT-Large"
+MODEL_PATH = "microsoft/biogpt"
 
 def remove_tags(text: str):
     text = text.replace(" FREETEXT", "")
@@ -83,6 +81,6 @@ class BioModel():
             "answer": f"Diagnosis: {result_diagnosis} and possible treatment is {result_direction}"
         }
 
-        return json.dumps(result)
+        return result
 
     

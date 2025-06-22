@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gpt-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gpt-worker
+  template:
+    metadata:
+      labels:
+        app: gpt-worker
+    spec:
+      containers:
+        - name: gpt-worker
+          # Change when new model come
+          image: ozzey72/biobert-llm-biogpt:latest
+          env:
+            - name: REDIS_HOST
+              value: redis
+            - name: REDIS_PORT
+              value: "6379"
+            - name: BACKEND_HOST
+              value: backend
+          envFrom:
+            - secretRef:
+                name: backend-secrets
+          ports:
+            - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gpt-worker
+spec:
+  selector:
+    app: gpt-worker
+  ports:
+    - port: 5000
