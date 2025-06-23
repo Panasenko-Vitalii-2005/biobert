@@ -23,25 +23,37 @@ export class AuthService {
     return await bcrypt.hash(plainPassword, saltRounds);
   };
 
-  async getOrCreateUserPassword(dto: SignUpDto | LoginDto) {
+  async signupUserPassword(dto: SignUpDto) {
     const db_user = await this.userService.findUser(dto.email);
     if (db_user != null) {
-      if(await bcrypt.compare(dto.password!, db_user.password))
-      {
-        return await this.generateToken(db_user);
-      }
-    } else {
-      dto.password = await this.hashPassword(dto.password!);
-      const user = await this.userService.createUser(dto as SignUpDto);
-
-      this.sendVerificationLink(user);
-
-      return {
-        message: 'Account created. Please check your email to activate your account.',
-        email: user.email,
-        status: 'pending_activation',
-      };
+      throw new HttpException('User already exists', HttpStatus.CONFLICT);
     }
+
+    dto.password = await this.hashPassword(dto.password!);
+    const user = await this.userService.createUser(dto);
+
+    this.sendVerificationLink(user);
+
+    return {
+      message: 'Account created. Please check your email to activate your account.',
+      email: user.email,
+      status: 'pending_activation',
+    };
+  }
+
+  async loginUserPassword(dto: LoginDto) {
+    const db_user = await this.userService.findUser(dto.email);
+
+    if (db_user == null) {
+      throw new HttpException('User not found', HttpStatus.UNAUTHORIZED);
+    } 
+
+    if(!await bcrypt.compare(dto.password!, db_user.password))
+    {
+      throw new HttpException('Invalid password', HttpStatus.UNAUTHORIZED);
+    }
+
+    return await this.generateToken(db_user);
   }
 
   async sendVerificationLink (user: Partial<User>) {
@@ -56,17 +68,16 @@ export class AuthService {
     );
   }
 
-  async verifyEmailVerification (token: string) {
+  async verifyEmailVerification (token: string): Promise<{ url: string, statusCode: number }> {
     try {
       const payload = this.jwtService.verify(token);
       await this.userService.markEmailVerified(payload.userId);
+
+      return { url: `http://${process.env.SELF_HOST}/`, statusCode: 302 };
     }
     catch (error) {
       throw new UnauthorizedException('Invalid or expired token');
     } 
-    finally {
-      return { url: `http://${process.env.SELF_HOST}/`, statusCode: 302 };
-    }
   }
 
   async getOrCreateUserGoogle(googleDto: GoogleDto) {
